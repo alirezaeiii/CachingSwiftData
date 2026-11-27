@@ -42,22 +42,6 @@ class UserRepositoryImpl: UserRepository {
         }
     }
 
-    func append(user: User, type: UserType) throws {
-        let entity = UserEntity(from: user, type: type)
-        modelContext.insert(entity)
-        try modelContext.save()
-    }
-
-    func deleteAll(type: UserType) throws {
-        let descriptor = FetchDescriptor<UserEntity>()
-        let entities = try modelContext.fetch(descriptor)
-        for entity in entities where entity.type == type {
-            modelContext.delete(entity)
-        }
-
-        try modelContext.save()
-    }
-
     func update(type: UserType) async throws {
         let request: GithubRequest
 
@@ -76,8 +60,21 @@ class UserRepositoryImpl: UserRepository {
 
         for userDTO in users {
             let user = User(from: userDTO)
-            let entity = UserEntity(from: user, type: type)
-            modelContext.insert(entity)
+            try append(user: user, type: type)
+        }
+    }
+    
+    func append(user: User, type: UserType) throws {
+        let entity = UserEntity(from: user, type: type)
+        modelContext.insert(entity)
+        try modelContext.save()
+    }
+
+    func deleteAll(type: UserType) throws {
+        let descriptor = FetchDescriptor<UserEntity>()
+        let entities = try modelContext.fetch(descriptor)
+        for entity in entities where entity.type == type {
+            modelContext.delete(entity)
         }
 
         try modelContext.save()
