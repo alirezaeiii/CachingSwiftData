@@ -43,6 +43,7 @@ extension GithubEndpoint {
     
     enum Paths {
         case following
+        case followers
         
         var users: String {
             return "users"
@@ -55,6 +56,7 @@ extension GithubEndpoint {
         var path: String {
             switch self {
             case .following: return "/\(users)/\(myUser)/following"
+            case .followers: return "/\(users)/\(myUser)/followers"
             }
         }
     }

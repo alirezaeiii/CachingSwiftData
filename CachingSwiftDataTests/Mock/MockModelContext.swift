@@ -23,6 +23,11 @@ class MockModelContext: ModelContextProtocol {
     func save() throws {
         // No-op for mock
     }
+    
+    func delete<T>(_ model: T) where T: PersistentModel {
+        guard let entity = model as? UserEntity else { return }
+        storage.removeAll { $0 === entity }
+    }
 
     func deleteAll<T>(model: T.Type) throws {
         storage.removeAll()

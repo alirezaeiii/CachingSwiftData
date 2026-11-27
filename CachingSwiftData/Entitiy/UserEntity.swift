@@ -10,26 +10,33 @@ import SwiftData
 
 @Model
 class UserEntity {
-    @Attribute(.unique) var id: Int
+    @Attribute(.unique)var relationshipId: String
+    var id: Int
     var login: String
     var avatarUrl: String
+    var type: UserType
     
-    init(id: Int, login: String, avatarUrl: String) {
+    init(id: Int, login: String, avatarUrl: String, type: UserType) {
+        self.relationshipId = "\(id)-\(type.rawValue)"
         self.id = id
         self.login = login
         self.avatarUrl = avatarUrl
+        self.type = type
     }
 }
 
 extension UserEntity {
-    convenience init(from user: User) {
+    convenience init(from user: User, type: UserType) {
         self.init(
             id: user.id,
             login: user.login,
-            avatarUrl: user.avatarUrl
+            avatarUrl: user.avatarUrl,
+            type: type
         )
     }
 }
 
-// Ensure that the model's conformance to Identifiable is public.
-extension UserEntity: Identifiable {}
+enum UserType: String, Codable {
+    case following
+    case follower
+}

@@ -11,27 +11,69 @@ import SwiftData
 struct ContentView: View {
     
     @Environment(GithubViewModel.self) private var viewModel
+    
     @Binding var navigationPath: [NavigationPath]
     
+    @State private var selectedTab: UserType = .following
+    
+    private var displayedUsers: [User] {
+        switch selectedTab {
+        case .following:
+            viewModel.following
+        case .follower:
+            viewModel.followers
+        }
+    }
+    
+    private var displayedViewState: ViewState {
+        switch selectedTab {
+        case .following:
+            viewModel.followingViewState
+        case .follower:
+            viewModel.followersViewState
+        }
+    }
+    
     var body: some View {
-        AsyncContentView(viewState: viewModel.viewState) {
-            List {
-                ForEach(viewModel.users) { user in
-                    UserRow(user: user).onTapGesture {
-                        navigationPath.append(.detail(user: user))
+        VStack(spacing: 0) {
+            
+            Picker("Users", selection: $selectedTab) {
+                Text("Following").tag(UserType.following)
+                Text("Followers").tag(UserType.follower)
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal)
+            .padding(.vertical, 8)
+            
+            AsyncContentView(viewState: displayedViewState) {
+                
+                List {
+                    ForEach(displayedUsers) { user in
+                        UserRow(user: user)
+                            .contentShape(Rectangle())
+                            .onTapGesture {
+                                navigationPath.append(.detail(user: user))
+                            }
                     }
                 }
-            }.navigationTitle("Following")
-                .navigationBarTitleDisplayMode(.inline)
                 .refreshable {
-                    await viewModel.refresh()
+                    await viewModel.refresh(type: selectedTab)
                 }
-        } onRetry: {
-            Task {
-                await viewModel.load()
+                
+            } onRetry: {
+                Task {
+                    await viewModel.load(type: selectedTab)
+                }
             }
-        }.task {
-            await viewModel.load()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .navigationTitle(
+            selectedTab == .following ? "Following" : "Followers"
+        )
+        .navigationBarTitleDisplayMode(.inline)
+        .task(id: selectedTab) {
+            await viewModel.load(type: selectedTab)
         }
     }
 }

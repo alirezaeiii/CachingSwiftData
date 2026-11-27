@@ -9,47 +9,78 @@ import Foundation
 import SwiftData
 
 protocol UserRepository {
-    func append(user: User) throws
-    func fetch() -> [User]
-    func update() async throws
-    func deleteAll() throws
+    func append(user: User, type: UserType) throws
+    func fetch(type: UserType) -> [User]
+    func update(type: UserType) async throws
+    func deleteAll(type: UserType) throws
 }
 
+
 class UserRepositoryImpl: UserRepository {
+
     private let modelContext: ModelContextProtocol
     private let networkService: NetworkServiceProtocol
-    
-    init(networkService: NetworkServiceProtocol, modelContext: ModelContextProtocol) {
+
+    init(
+        networkService: NetworkServiceProtocol,
+        modelContext: ModelContextProtocol
+    ) {
         self.modelContext = modelContext
         self.networkService = networkService
     }
-    
-    func fetch() -> [User] {
+
+    func fetch(type: UserType) -> [User] {
         do {
-            let entities = try modelContext.fetch(FetchDescriptor<UserEntity>())
-            return entities.map { User(from: $0) }
+            let descriptor = FetchDescriptor<UserEntity>()
+            let entities = try modelContext.fetch(descriptor)
+            return entities
+                .filter { $0.type == type }
+                .map { User(from: $0) }
         } catch {
             print(error.localizedDescription)
             return []
         }
     }
-    
-    func append(user: User) throws {
-        let entity = UserEntity(from: user)
+
+    func append(user: User, type: UserType) throws {
+        let entity = UserEntity(from: user, type: type)
         modelContext.insert(entity)
         try modelContext.save()
     }
-    
-    func deleteAll() throws {
-        try modelContext.deleteAll(model: UserEntity.self)
-    }
-    
-    func update() async throws {
-        let followingRequest = GithubRequest(path: .following)
-        let users: [UserDTO] = try await networkService.perform(request: followingRequest)
-        try deleteAll()
-        for user in users {
-            try append(user: User(from: user))
+
+    func deleteAll(type: UserType) throws {
+        let descriptor = FetchDescriptor<UserEntity>()
+        let entities = try modelContext.fetch(descriptor)
+        for entity in entities where entity.type == type {
+            modelContext.delete(entity)
         }
+
+        try modelContext.save()
+    }
+
+    func update(type: UserType) async throws {
+        let request: GithubRequest
+
+        switch type {
+        case .following:
+            request = GithubRequest(path: .following)
+        case .follower:
+            request = GithubRequest(path: .followers)
+        }
+
+        let users: [UserDTO] = try await networkService.perform(
+            request: request
+        )
+
+        try deleteAll(type: type)
+
+        for userDTO in users {
+            let user = User(from: userDTO)
+            let entity = UserEntity(from: user, type: type)
+            modelContext.insert(entity)
+        }
+
+        try modelContext.save()
     }
 }
+

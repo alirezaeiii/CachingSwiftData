@@ -6,3 +6,8 @@
 //
 
 import Foundation
+
+enum UserTab: String, CaseIterable {
+    case following = "Following"
+    case followers = "Followers"
+}

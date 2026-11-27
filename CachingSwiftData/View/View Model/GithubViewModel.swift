@@ -9,45 +9,74 @@ import Foundation
 
 @Observable
 class GithubViewModel {
+
     @ObservationIgnored
     private let repository: UserRepository
-    
-    var viewState: ViewState = .loading
-    var users: [User] = []
-    
+
+    var following: [User] = []
+    var followers: [User] = []
+
+    var followingViewState: ViewState = .loading
+    var followersViewState: ViewState = .loading
+
     init(repository: UserRepository) {
         self.repository = repository
     }
-    
+
     @MainActor
-    func load() async {
-        self.viewState = .loading
-        let users = repository.fetch()
-        if(users.isEmpty) {
+    func load(type: UserType) async {
+        setViewState(.loading, for: type)
+
+        let cachedUsers = repository.fetch(type: type)
+
+        if cachedUsers.isEmpty {
             do {
-                try await update()
+                try await update(type: type)
             } catch {
-                self.viewState = .failure(error: error)
+                setViewState(.failure(error: error), for: type)
             }
         } else {
-            self.users = users
-            self.viewState = .completed
-            await refresh()
+            setUsers(cachedUsers, for: type)
+            setViewState(.completed, for: type)
+
+            await refresh(type: type)
         }
     }
-    
-    func refresh() async {
+
+    @MainActor
+    func refresh(type: UserType) async {
         do {
-            try await update()
+            try await update(type: type)
         } catch {
             print(error.localizedDescription)
         }
     }
-    
+
     @MainActor
-    private func update() async throws {
-        try await repository.update()
-        self.users = repository.fetch()
-        self.viewState = .completed
+    private func update(type: UserType) async throws {
+        try await repository.update(type: type)
+
+        let users = repository.fetch(type: type)
+
+        setUsers(users, for: type)
+        setViewState(.completed, for: type)
+    }
+
+    private func setUsers(_ users: [User], for type: UserType) {
+        switch type {
+        case .following:
+            following = users
+        case .follower:
+            followers = users
+        }
+    }
+
+    private func setViewState(_ state: ViewState, for type: UserType) {
+        switch type {
+        case .following:
+            followingViewState = state
+        case .follower:
+            followersViewState = state
+        }
     }
 }

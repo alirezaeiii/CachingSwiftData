@@ -11,6 +11,7 @@ import SwiftData
 protocol ModelContextProtocol {
     func fetch<T>(_ descriptor: FetchDescriptor<T>) throws -> [T]
     func insert<T>(_ model: T) where T : PersistentModel
+    func delete<T>(_ model: T) where T: PersistentModel
     func deleteAll<T>(model: T.Type) throws where T: PersistentModel
     func save() throws
 }

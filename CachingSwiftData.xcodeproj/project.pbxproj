@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		4173B0AF30BA0D12004021DC /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4173B0AE30BA0D12004021DC /* User.swift */; };
+		4173B0B330BA1A4D004021DC /* UserTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4173B0B230BA1A4D004021DC /* UserTab.swift */; };
 		41D0DD2B2CFA182E002793E8 /* CachingSwiftDataApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41D0DD2A2CFA182E002793E8 /* CachingSwiftDataApp.swift */; };
 		41D0DD2D2CFA182E002793E8 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41D0DD2C2CFA182E002793E8 /* ContentView.swift */; };
 		41D0DD2F2CFA182F002793E8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 41D0DD2E2CFA182F002793E8 /* Assets.xcassets */; };
@@ -46,6 +47,7 @@
 
 /* Begin PBXFileReference section */
 		4173B0AE30BA0D12004021DC /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
+		4173B0B230BA1A4D004021DC /* UserTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserTab.swift; sourceTree = "<group>"; };
 		41D0DD272CFA182E002793E8 /* CachingSwiftData.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CachingSwiftData.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		41D0DD2A2CFA182E002793E8 /* CachingSwiftDataApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CachingSwiftDataApp.swift; sourceTree = "<group>"; };
 		41D0DD2C2CFA182E002793E8 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -158,6 +160,7 @@
 				41D0DD3E2CFA1997002793E8 /* AsyncContentView.swift */,
 				41D0DD402CFA19E4002793E8 /* DetailView.swift */,
 				41D0DD5D2CFA2CA4002793E8 /* UserRow.swift */,
+				4173B0B230BA1A4D004021DC /* UserTab.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -350,6 +353,7 @@
 				41D0DD4E2CFA2419002793E8 /* URLFactory.swift in Sources */,
 				41D0DD552CFA24A6002793E8 /* GithubRequest.swift in Sources */,
 				41D0DD5A2CFA24ED002793E8 /* HTTPMethod.swift in Sources */,
+				4173B0B330BA1A4D004021DC /* UserTab.swift in Sources */,
 				41D0DD502CFA2451002793E8 /* NetworkService.swift in Sources */,
 				41D0DD5E2CFA2CA4002793E8 /* UserRow.swift in Sources */,
 				41D0DD5C2CFA250F002793E8 /* Endpoint.swift in Sources */,
