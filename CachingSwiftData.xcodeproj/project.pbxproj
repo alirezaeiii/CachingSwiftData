@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4173B0AF30BA0D12004021DC /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4173B0AE30BA0D12004021DC /* User.swift */; };
 		41D0DD2B2CFA182E002793E8 /* CachingSwiftDataApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41D0DD2A2CFA182E002793E8 /* CachingSwiftDataApp.swift */; };
 		41D0DD2D2CFA182E002793E8 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41D0DD2C2CFA182E002793E8 /* ContentView.swift */; };
 		41D0DD2F2CFA182F002793E8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 41D0DD2E2CFA182F002793E8 /* Assets.xcassets */; };
@@ -17,7 +18,6 @@
 		41D0DD412CFA19E4002793E8 /* DetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41D0DD402CFA19E4002793E8 /* DetailView.swift */; };
 		41D0DD442CFA1B12002793E8 /* GithubViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41D0DD432CFA1B12002793E8 /* GithubViewModel.swift */; };
 		41D0DD462CFA1CBE002793E8 /* ModelContainerPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41D0DD452CFA1CBE002793E8 /* ModelContainerPreview.swift */; };
-		41D0DD482CFA1D29002793E8 /* PreviewSampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41D0DD472CFA1D29002793E8 /* PreviewSampleData.swift */; };
 		41D0DD4B2CFA1DF6002793E8 /* UserRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41D0DD4A2CFA1DF6002793E8 /* UserRepository.swift */; };
 		41D0DD4E2CFA2419002793E8 /* URLFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41D0DD4D2CFA2419002793E8 /* URLFactory.swift */; };
 		41D0DD502CFA2451002793E8 /* NetworkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41D0DD4F2CFA2451002793E8 /* NetworkService.swift */; };
@@ -45,6 +45,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		4173B0AE30BA0D12004021DC /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
 		41D0DD272CFA182E002793E8 /* CachingSwiftData.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CachingSwiftData.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		41D0DD2A2CFA182E002793E8 /* CachingSwiftDataApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CachingSwiftDataApp.swift; sourceTree = "<group>"; };
 		41D0DD2C2CFA182E002793E8 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -56,7 +57,6 @@
 		41D0DD402CFA19E4002793E8 /* DetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailView.swift; sourceTree = "<group>"; };
 		41D0DD432CFA1B12002793E8 /* GithubViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GithubViewModel.swift; sourceTree = "<group>"; };
 		41D0DD452CFA1CBE002793E8 /* ModelContainerPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelContainerPreview.swift; sourceTree = "<group>"; };
-		41D0DD472CFA1D29002793E8 /* PreviewSampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewSampleData.swift; sourceTree = "<group>"; };
 		41D0DD4A2CFA1DF6002793E8 /* UserRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserRepository.swift; sourceTree = "<group>"; };
 		41D0DD4D2CFA2419002793E8 /* URLFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLFactory.swift; sourceTree = "<group>"; };
 		41D0DD4F2CFA2451002793E8 /* NetworkService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkService.swift; sourceTree = "<group>"; };
@@ -92,6 +92,22 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		4173B0B030BA0DC0004021DC /* Response */ = {
+			isa = PBXGroup;
+			children = (
+				41D0DD3C2CFA1900002793E8 /* UserDTO.swift */,
+			);
+			path = Response;
+			sourceTree = "<group>";
+		};
+		4173B0B130BA0DE2004021DC /* Entitiy */ = {
+			isa = PBXGroup;
+			children = (
+				41D0DD3A2CFA18C9002793E8 /* UserEntity.swift */,
+			);
+			path = Entitiy;
+			sourceTree = "<group>";
+		};
 		41D0DD1E2CFA182E002793E8 = {
 			isa = PBXGroup;
 			children = (
@@ -115,6 +131,7 @@
 			children = (
 				41D0DD792CFF9285002793E8 /* Repository */,
 				41D0DD4C2CFA2408002793E8 /* Network */,
+				4173B0B130BA0DE2004021DC /* Entitiy */,
 				41D0DD392CFA18B5002793E8 /* Model */,
 				41D0DD382CFA1843002793E8 /* View */,
 				41D0DD2A2CFA182E002793E8 /* CachingSwiftDataApp.swift */,
@@ -129,7 +146,6 @@
 			children = (
 				41D0DD312CFA182F002793E8 /* Preview Assets.xcassets */,
 				41D0DD452CFA1CBE002793E8 /* ModelContainerPreview.swift */,
-				41D0DD472CFA1D29002793E8 /* PreviewSampleData.swift */,
 			);
 			path = "Preview Content";
 			sourceTree = "<group>";
@@ -149,8 +165,7 @@
 		41D0DD392CFA18B5002793E8 /* Model */ = {
 			isa = PBXGroup;
 			children = (
-				41D0DD3A2CFA18C9002793E8 /* UserEntity.swift */,
-				41D0DD3C2CFA1900002793E8 /* UserDTO.swift */,
+				4173B0AE30BA0D12004021DC /* User.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -166,6 +181,7 @@
 		41D0DD4C2CFA2408002793E8 /* Network */ = {
 			isa = PBXGroup;
 			children = (
+				4173B0B030BA0DC0004021DC /* Response */,
 				41D0DD512CFA2460002793E8 /* Request */,
 				41D0DD4D2CFA2419002793E8 /* URLFactory.swift */,
 				41D0DD4F2CFA2451002793E8 /* NetworkService.swift */,
@@ -329,7 +345,6 @@
 				41D0DD3D2CFA1900002793E8 /* UserDTO.swift in Sources */,
 				41D0DD2B2CFA182E002793E8 /* CachingSwiftDataApp.swift in Sources */,
 				41D0DD3F2CFA1997002793E8 /* AsyncContentView.swift in Sources */,
-				41D0DD482CFA1D29002793E8 /* PreviewSampleData.swift in Sources */,
 				41D0DD582CFA24D4002793E8 /* Scheme.swift in Sources */,
 				41D0DD722CFD3BBF002793E8 /* ModelContextProtocol.swift in Sources */,
 				41D0DD4E2CFA2419002793E8 /* URLFactory.swift in Sources */,
@@ -339,6 +354,7 @@
 				41D0DD5E2CFA2CA4002793E8 /* UserRow.swift in Sources */,
 				41D0DD5C2CFA250F002793E8 /* Endpoint.swift in Sources */,
 				41D0DD4B2CFA1DF6002793E8 /* UserRepository.swift in Sources */,
+				4173B0AF30BA0D12004021DC /* User.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

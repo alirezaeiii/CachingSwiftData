@@ -9,8 +9,8 @@ import Foundation
 import SwiftData
 
 protocol UserRepository {
-    func append(user: UserEntity) throws
-    func fetch() -> [UserEntity]
+    func append(user: User) throws
+    func fetch() -> [User]
     func update() async throws
     func deleteAll() throws
 }
@@ -24,17 +24,19 @@ class UserRepositoryImpl: UserRepository {
         self.networkService = networkService
     }
     
-    func fetch() -> [UserEntity] {
+    func fetch() -> [User] {
         do {
-            return try modelContext.fetch(FetchDescriptor<UserEntity>())
+            let entities = try modelContext.fetch(FetchDescriptor<UserEntity>())
+            return entities.map { User(from: $0) }
         } catch {
             print(error.localizedDescription)
             return []
         }
     }
     
-    func append(user: UserEntity) throws {
-        modelContext.insert(user)
+    func append(user: User) throws {
+        let entity = UserEntity(from: user)
+        modelContext.insert(entity)
         try modelContext.save()
     }
     
@@ -47,8 +49,7 @@ class UserRepositoryImpl: UserRepository {
         let users: [UserDTO] = try await networkService.perform(request: followingRequest)
         try deleteAll()
         for user in users {
-            let userEntity = UserEntity(from: user)
-            try append(user: userEntity)
+            try append(user: User(from: user))
         }
     }
 }

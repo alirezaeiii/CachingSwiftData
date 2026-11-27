@@ -28,7 +28,7 @@ final class GithubViewModelTests: XCTestCase {
     // Test: ViewModel should transition to .completed when data is already available
     func testLoadWithExistingData() async {
         // Arrange: Add mock users to the data source
-        mockUserRepository.mockUsers = [UserEntity(id: 1, login: "testUser", avatarUrl: "https://example.com/avatar.png")]
+        mockUserRepository.mockUsers = [User(id: 1, login: "testUser", avatarUrl: "https://example.com/avatar.png")]
         
         XCTAssertEqual(viewModel.viewState, .loading)
         await viewModel.load()
@@ -49,7 +49,7 @@ final class GithubViewModelTests: XCTestCase {
     }
     
     func testRefresh() async {
-        mockUserRepository.mockUsers = [UserEntity(id: 1, login: "testUser", avatarUrl: "https://example.com/avatar.png")]
+        mockUserRepository.mockUsers = [User(id: 1, login: "testUser", avatarUrl: "https://example.com/avatar.png")]
         
         XCTAssertEqual(viewModel.viewState, .loading)
         await viewModel.refresh()

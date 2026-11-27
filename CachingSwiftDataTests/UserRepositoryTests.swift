@@ -46,9 +46,9 @@ final class UserRepositoryTests: XCTestCase {
     }
     
     func testAppend() throws {
-        let userEntity = UserEntity(id: 1, login: "testUser", avatarUrl: "https://example.com/avatar.png")
+        let user = User(id: 1, login: "testUser", avatarUrl: "https://example.com/avatar.png")
         
-        try repository.append(user: userEntity)
+        try repository.append(user: user)
         let users = repository.fetch()
         
         XCTAssertEqual(users.count, 1)

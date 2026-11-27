@@ -22,9 +22,12 @@ class UserEntity {
 }
 
 extension UserEntity {
-    
-    convenience init(from user: UserDTO) {
-        self.init(id: user.id, login: user.login, avatarUrl: user.avatarUrl)
+    convenience init(from user: User) {
+        self.init(
+            id: user.id,
+            login: user.login,
+            avatarUrl: user.avatarUrl
+        )
     }
 }
 

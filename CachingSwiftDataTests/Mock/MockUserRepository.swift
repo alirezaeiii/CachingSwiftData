@@ -9,14 +9,14 @@ import Foundation
 @testable import CachingSwiftData
 
 class MockUserRepository: UserRepository {
-    var mockUsers: [UserEntity] = []
+    var mockUsers: [User] = []
     var shouldThrowError = false
     
-    func append(user: UserEntity) throws {
+    func append(user: User) throws {
         mockUsers.append(user)
     }
     
-    func fetch() -> [UserEntity] {
+    func fetch() -> [User] {
         return mockUsers
     }
     
@@ -28,6 +28,6 @@ class MockUserRepository: UserRepository {
         if shouldThrowError {
             throw NSError(domain: "MockError", code: 1, userInfo: nil)
         }
-        mockUsers = [UserEntity(id: 1, login: "testUser", avatarUrl: "https://example.com/avatar.png")]
+        mockUsers = [User(id: 1, login: "testUser", avatarUrl: "https://example.com/avatar.png")]
     }
 }

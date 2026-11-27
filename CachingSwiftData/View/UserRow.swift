@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct UserRow: View {
-    let user: UserEntity
+    let user: User
     
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: Constants.cornerRadius)
@@ -36,12 +36,10 @@ struct UserRow: View {
 }
 
 #Preview {
-    return ModelContainerPreview(PreviewSampleData.inMemoryContainer) {
-        VStack {
-            UserRow(user: UserEntity.user)
-            UserRow(user: UserEntity.user)
-        }
-        .padding()
-        .frame(minWidth: 300, alignment: .leading)
+    VStack {
+        UserRow(user: User.user)
+        UserRow(user: User.user)
     }
+    .padding()
+    .frame(minWidth: 300, alignment: .leading)
 }

@@ -13,7 +13,7 @@ class GithubViewModel {
     private let repository: UserRepository
     
     var viewState: ViewState = .loading
-    var users: [UserEntity] = []
+    var users: [User] = []
     
     init(repository: UserRepository) {
         self.repository = repository
@@ -22,15 +22,15 @@ class GithubViewModel {
     @MainActor
     func load() async {
         self.viewState = .loading
-        let userEntities = repository.fetch()
-        if(userEntities.isEmpty) {
+        let users = repository.fetch()
+        if(users.isEmpty) {
             do {
                 try await update()
             } catch {
                 self.viewState = .failure(error: error)
             }
         } else {
-            self.users = userEntities
+            self.users = users
             self.viewState = .completed
             await refresh()
         }

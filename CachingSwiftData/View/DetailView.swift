@@ -10,7 +10,7 @@ import Foundation
 import SwiftUI
 
 struct DetailView: View {
-    let user: UserEntity
+    let user: User
     
     var body: some View {
         VStack {
@@ -35,8 +35,5 @@ struct DetailView: View {
 }
 
 #Preview {
-    ModelContainerPreview(PreviewSampleData.inMemoryContainer) {
-        DetailView(user: UserEntity.user)
-    }
-    
+    DetailView(user: User.user)
 }

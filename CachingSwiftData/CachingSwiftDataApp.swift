@@ -10,7 +10,7 @@ import SwiftData
 
 enum NavigationPath: Hashable {
     case list
-    case detail(user: UserEntity)
+    case detail(user: User)
 }
 
 @main
