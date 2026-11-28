@@ -13,6 +13,14 @@ class GithubViewModel {
     @ObservationIgnored
     private let repository: UserRepository
 
+    @ObservationIgnored
+    private var followingLastRefresh: Date?
+
+    @ObservationIgnored
+    private var followersLastRefresh: Date?
+
+    private let cacheDuration: TimeInterval = 60
+
     var following: [User] = []
     var followers: [User] = []
 
@@ -25,6 +33,12 @@ class GithubViewModel {
 
     @MainActor
     func load(type: UserType) async {
+
+        // Return if the data was refreshed less than 1 minutes ago.
+        if isCacheValid(for: type) {
+            return
+        }
+
         setViewState(.loading, for: type)
 
         let cachedUsers = repository.fetch(type: type)
@@ -60,6 +74,35 @@ class GithubViewModel {
 
         setUsers(users, for: type)
         setViewState(.completed, for: type)
+
+        // Update the cache timestamp only after a successful refresh.
+        setLastRefreshDate(Date(), for: type)
+    }
+
+    private func isCacheValid(for type: UserType) -> Bool {
+        guard let lastRefresh = lastRefreshDate(for: type) else {
+            return false
+        }
+
+        return Date().timeIntervalSince(lastRefresh) < cacheDuration
+    }
+
+    private func lastRefreshDate(for type: UserType) -> Date? {
+        switch type {
+        case .following:
+            return followingLastRefresh
+        case .follower:
+            return followersLastRefresh
+        }
+    }
+
+    private func setLastRefreshDate(_ date: Date, for type: UserType) {
+        switch type {
+        case .following:
+            followingLastRefresh = date
+        case .follower:
+            followersLastRefresh = date
+        }
     }
 
     private func setUsers(_ users: [User], for type: UserType) {
