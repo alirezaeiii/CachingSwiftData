@@ -64,8 +64,6 @@ final class GithubViewModelTests: XCTestCase {
         }
     }
 
-    // MARK: - Refresh
-
     func testRefresh() async {
         // Arrange
         let user = User(
