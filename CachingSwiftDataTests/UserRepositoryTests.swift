@@ -89,48 +89,6 @@ final class UserRepositoryTests: XCTestCase {
         XCTAssertEqual(followers.first?.login, "followerUser")
     }
 
-    func testAppend() throws {
-        let user = User(
-            id: 1,
-            login: "testUser",
-            avatarUrl: avatarUrl
-        )
-
-        try repository.append(user: user, type: type)
-
-        let users = repository.fetch(type: type)
-
-        XCTAssertEqual(users.count, 1)
-        XCTAssertEqual(users.first?.login, "testUser")
-        XCTAssertEqual(users.first?.avatarUrl, avatarUrl)
-    }
-
-    func testDeleteAll() throws {
-        mockModelContext.storage = [
-            UserEntity(
-                id: 1,
-                login: "followingUser",
-                avatarUrl: avatarUrl,
-                type: .following
-            ),
-            UserEntity(
-                id: 2,
-                login: "followerUser",
-                avatarUrl: avatarUrl,
-                type: .follower
-            )
-        ]
-
-        try repository.deleteAll(type: .following)
-
-        let following = repository.fetch(type: .following)
-        let followers = repository.fetch(type: .follower)
-
-        XCTAssertTrue(following.isEmpty)
-        XCTAssertEqual(followers.count, 1)
-        XCTAssertEqual(followers.first?.login, "followerUser")
-    }
-
     func testUpdateUsers() async throws {
         let mockUserDTO = UserDTO(
             id: 1,

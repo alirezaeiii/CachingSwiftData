@@ -9,10 +9,8 @@ import Foundation
 import SwiftData
 
 protocol UserRepository {
-    func append(user: User, type: UserType) throws
     func fetch(type: UserType) -> [User]
     func update(type: UserType) async throws
-    func deleteAll(type: UserType) throws
 }
 
 
@@ -66,13 +64,13 @@ class UserRepositoryImpl: UserRepository {
     }
     
     @MainActor
-    func append(user: User, type: UserType) throws {
+    private func append(user: User, type: UserType) throws {
         let entity = UserEntity(from: user, type: type)
         modelContext.insert(entity)
     }
 
     @MainActor
-    func deleteAll(type: UserType) throws {
+    private func deleteAll(type: UserType) throws {
         let descriptor = FetchDescriptor<UserEntity>()
         let entities = try modelContext.fetch(descriptor)
         for entity in entities where entity.type == type {
