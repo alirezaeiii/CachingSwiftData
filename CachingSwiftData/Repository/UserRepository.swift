@@ -62,13 +62,13 @@ class UserRepositoryImpl: UserRepository {
             let user = User(from: userDTO)
             try await append(user: user, type: type)
         }
+        try modelContext.save()
     }
     
     @MainActor
     func append(user: User, type: UserType) throws {
         let entity = UserEntity(from: user, type: type)
         modelContext.insert(entity)
-        try modelContext.save()
     }
 
     @MainActor
@@ -78,8 +78,6 @@ class UserRepositoryImpl: UserRepository {
         for entity in entities where entity.type == type {
             modelContext.delete(entity)
         }
-
-        try modelContext.save()
     }
 }
 
