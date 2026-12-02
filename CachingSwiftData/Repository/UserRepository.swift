@@ -54,22 +54,26 @@ class UserRepositoryImpl: UserRepository {
             request: request
         )
 
-        try await deleteAll(type: type)
-
-        for userDTO in users {
-            let user = User(from: userDTO)
-            try await append(user: user, type: type)
-        }
-        try modelContext.save()
+        try await persist(users, type: type)
     }
     
     @MainActor
+    private func persist(_ users: [UserDTO], type: UserType) throws {
+        try deleteAll(type: type)
+
+        for userDTO in users {
+            let user = User(from: userDTO)
+            try append(user: user, type: type)
+        }
+
+        try modelContext.save()
+    }
+    
     private func append(user: User, type: UserType) throws {
         let entity = UserEntity(from: user, type: type)
         modelContext.insert(entity)
     }
 
-    @MainActor
     private func deleteAll(type: UserType) throws {
         let descriptor = FetchDescriptor<UserEntity>()
         let entities = try modelContext.fetch(descriptor)
