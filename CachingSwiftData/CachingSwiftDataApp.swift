@@ -16,12 +16,12 @@ enum NavigationPath: Hashable {
 @main
 struct CachingSwiftDataApp: App {
     
-    private let networkService = NetworkService()
-    private let modelContainer = try! ModelContainer(for: UserEntity.self)
     @State private var navigationPaths = [NavigationPath]()
     @State private var viewModel: GithubViewModel
     
     init() {
+        let networkService = NetworkService()
+        let modelContainer = try! ModelContainer(for: UserEntity.self)
         let repository = UserRepositoryImpl(networkService: networkService, modelContext: modelContainer.mainContext)
         viewModel = GithubViewModel(repository: repository)
     }

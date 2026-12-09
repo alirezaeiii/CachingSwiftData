@@ -69,11 +69,13 @@ class UserRepositoryImpl: UserRepository {
         try modelContext.save()
     }
     
+    @MainActor
     private func append(user: User, type: UserType) throws {
         let entity = UserEntity(from: user, type: type)
         modelContext.insert(entity)
     }
 
+    @MainActor
     private func deleteAll(type: UserType) throws {
         let descriptor = FetchDescriptor<UserEntity>()
         let entities = try modelContext.fetch(descriptor)
