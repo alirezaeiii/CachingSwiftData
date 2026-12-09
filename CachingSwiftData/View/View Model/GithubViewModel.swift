@@ -66,7 +66,6 @@ class GithubViewModel {
         }
     }
 
-    @MainActor
     private func update(type: UserType) async throws {
         try await repository.update(type: type)
 
