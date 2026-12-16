@@ -34,6 +34,15 @@ struct ContentView: View {
         }
     }
     
+    private var isRefreshing: Bool {
+        switch selectedTab {
+        case .following:
+            viewModel.isFollowingRefreshing
+        case .follower:
+            viewModel.isFollowersRefreshing
+        }
+    }
+    
     var body: some View {
         VStack(spacing: 0) {
             
@@ -46,20 +55,29 @@ struct ContentView: View {
             .padding(.vertical, 8)
             
             AsyncContentView(viewState: displayedViewState) {
-                
-                List {
-                    ForEach(displayedUsers) { user in
-                        UserRow(user: user)
-                            .contentShape(Rectangle())
-                            .onTapGesture {
-                                navigationPath.append(.detail(user: user))
-                            }
+                VStack(spacing: 0) {
+                    
+                    if isRefreshing {
+                        ProgressView()
+                            .padding(.vertical, 8)
+                    }
+                    
+                    List {
+                        ForEach(displayedUsers) { user in
+                            UserRow(user: user)
+                                .contentShape(Rectangle())
+                                .onTapGesture {
+                                    navigationPath.append(.detail(user: user))
+                                }
+                        }
+                    }
+                    .refreshable {
+                        await viewModel.refresh(
+                            type: selectedTab,
+                            showIndicator: false
+                        )
                     }
                 }
-                .refreshable {
-                    await viewModel.refresh(type: selectedTab)
-                }
-                
             } onRetry: {
                 Task {
                     await viewModel.load(type: selectedTab)

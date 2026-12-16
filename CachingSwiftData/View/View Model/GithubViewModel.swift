@@ -26,6 +26,9 @@ class GithubViewModel {
 
     var followingViewState: ViewState = .loading
     var followersViewState: ViewState = .loading
+    
+    var isFollowingRefreshing = false
+    var isFollowersRefreshing = false
 
     init(repository: UserRepository) {
         self.repository = repository
@@ -56,9 +59,18 @@ class GithubViewModel {
             await refresh(type: type)
         }
     }
-
+    
     @MainActor
-    func refresh(type: UserType) async {
+    func refresh(type: UserType, showIndicator: Bool = true) async {
+        if showIndicator {
+            setRefreshing(true, for: type)
+        }
+        defer {
+            if showIndicator {
+                setRefreshing(false, for: type)
+            }
+        }
+
         do {
             try await update(type: type)
         } catch {
@@ -120,6 +132,15 @@ class GithubViewModel {
             followingViewState = state
         case .follower:
             followersViewState = state
+        }
+    }
+    
+    private func setRefreshing(_ refreshing: Bool, for type: UserType) {
+        switch type {
+        case .following:
+            isFollowingRefreshing = refreshing
+        case .follower:
+            isFollowersRefreshing = refreshing
         }
     }
 }

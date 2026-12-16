@@ -28,22 +28,20 @@ struct AsyncContentView<Content: View>: View {
     
     var viewState: ViewState
     let content: () -> Content
-    let onRetry: ()  -> Void
+    let onRetry: () -> Void
     
     var body: some View {
         switch viewState {
         case .loading:
             ProgressView()
+            
         case .completed:
-            AnyView(content())
+            content()
+            
         case .failure(let error):
             VStack(spacing: 20) {
                 Text(error.localizedDescription)
-                Button(action: {
-                    onRetry()
-                }, label: {
-                    Text("Retry")
-                })
+                Button("Retry", action: onRetry)
             }
         }
     }
