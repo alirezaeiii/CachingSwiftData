@@ -29,6 +29,9 @@ class GithubViewModel {
     
     var isFollowingRefreshing = false
     var isFollowersRefreshing = false
+    
+    var followingWarning: String?
+    var followersWarning: String?
 
     init(repository: UserRepository) {
         self.repository = repository
@@ -65,6 +68,9 @@ class GithubViewModel {
         if showIndicator {
             setRefreshing(true, for: type)
         }
+
+        setWarning(nil, for: type)
+
         defer {
             if showIndicator {
                 setRefreshing(false, for: type)
@@ -75,7 +81,22 @@ class GithubViewModel {
             try await update(type: type)
         } catch {
             print(error.localizedDescription)
+            setWarning(
+                "Unable to refresh users. Showing cached data.",
+                for: type
+            )
         }
+    }
+    
+    @MainActor
+    func clearWarnings() {
+        followingWarning = nil
+        followersWarning = nil
+    }
+    
+    @MainActor
+    func clearWarning(for type: UserType) {
+        setWarning(nil, for: type)
     }
 
     @MainActor
@@ -141,6 +162,15 @@ class GithubViewModel {
             isFollowingRefreshing = refreshing
         case .follower:
             isFollowersRefreshing = refreshing
+        }
+    }
+    
+    private func setWarning(_ message: String?, for type: UserType) {
+        switch type {
+        case .following:
+            followingWarning = message
+        case .follower:
+            followersWarning = message
         }
     }
 }

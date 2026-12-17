@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4167875930D460BB00EDB84A /* PopupView in Frameworks */ = {isa = PBXBuildFile; productRef = 4167875830D460BB00EDB84A /* PopupView */; };
 		4173B0AF30BA0D12004021DC /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4173B0AE30BA0D12004021DC /* User.swift */; };
 		4173B0B330BA1A4D004021DC /* UserTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4173B0B230BA1A4D004021DC /* UserTab.swift */; };
 		41D0DD2B2CFA182E002793E8 /* CachingSwiftDataApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41D0DD2A2CFA182E002793E8 /* CachingSwiftDataApp.swift */; };
@@ -81,6 +82,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4167875930D460BB00EDB84A /* PopupView in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -94,6 +96,13 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		4167875530D4609600EDB84A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		4173B0B030BA0DC0004021DC /* Response */ = {
 			isa = PBXGroup;
 			children = (
@@ -116,6 +125,7 @@
 				41D0DD292CFA182E002793E8 /* CachingSwiftData */,
 				41D0DD642CFD1A38002793E8 /* CachingSwiftDataTests */,
 				41D0DD282CFA182E002793E8 /* Products */,
+				4167875530D4609600EDB84A /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -256,6 +266,9 @@
 			dependencies = (
 			);
 			name = CachingSwiftData;
+			packageProductDependencies = (
+				4167875830D460BB00EDB84A /* PopupView */,
+			);
 			productName = CachingSwiftData;
 			productReference = 41D0DD272CFA182E002793E8 /* CachingSwiftData.app */;
 			productType = "com.apple.product-type.application";
@@ -274,6 +287,8 @@
 				41D0DD682CFD1A38002793E8 /* PBXTargetDependency */,
 			);
 			name = CachingSwiftDataTests;
+			packageProductDependencies = (
+			);
 			productName = CachingSwiftDataTests;
 			productReference = 41D0DD632CFD1A38002793E8 /* CachingSwiftDataTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -306,6 +321,9 @@
 				Base,
 			);
 			mainGroup = 41D0DD1E2CFA182E002793E8;
+			packageReferences = (
+				4167875430D45E5F00EDB84A /* XCRemoteSwiftPackageReference "PopupView" */,
+			);
 			productRefGroup = 41D0DD282CFA182E002793E8 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -625,6 +643,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4167875430D45E5F00EDB84A /* XCRemoteSwiftPackageReference "PopupView" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/exyte/PopupView.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4167875830D460BB00EDB84A /* PopupView */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4167875430D45E5F00EDB84A /* XCRemoteSwiftPackageReference "PopupView" */;
+			productName = PopupView;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 41D0DD1F2CFA182E002793E8 /* Project object */;
 }

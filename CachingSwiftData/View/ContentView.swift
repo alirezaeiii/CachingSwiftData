@@ -7,6 +7,7 @@
 
 import SwiftUI
 import SwiftData
+import PopupView
 
 struct ContentView: View {
     
@@ -43,6 +44,30 @@ struct ContentView: View {
         }
     }
     
+    private var displayedWarning: String? {
+        switch selectedTab {
+        case .following:
+            viewModel.followingWarning
+        case .follower:
+            viewModel.followersWarning
+        }
+    }
+    
+    private var isWarningPresented: Binding<Bool> {
+        Binding(
+            get: {
+                displayedWarning != nil
+            },
+            set: { isPresented in
+                if !isPresented {
+                    Task { @MainActor in
+                        viewModel.clearWarning(for: selectedTab)
+                    }
+                }
+            }
+        )
+    }
+    
     var body: some View {
         VStack(spacing: 0) {
             
@@ -53,6 +78,9 @@ struct ContentView: View {
             .pickerStyle(.segmented)
             .padding(.horizontal)
             .padding(.vertical, 8)
+            .onChange(of: selectedTab) { _, _ in
+                viewModel.clearWarnings()
+            }
             
             AsyncContentView(viewState: displayedViewState) {
                 VStack(spacing: 0) {
@@ -92,6 +120,20 @@ struct ContentView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task(id: selectedTab) {
             await viewModel.load(type: selectedTab)
+        }.popup(isPresented: isWarningPresented) {
+            if let message = displayedWarning {
+                Text(message)
+                    .font(.subheadline)
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 12)
+                    .background(Color.red)
+                    .cornerRadius(12)
+            }
+        } customize: {
+            $0.type(.toast)
+                .position(.bottom)
+                .autohideIn(3)
         }
     }
 }
