@@ -29,13 +29,15 @@ class UserRepositoryImpl: UserRepository {
 
     func fetch(type: UserType) -> [User] {
         do {
-            let descriptor = FetchDescriptor<UserEntity>()
+            let descriptor = FetchDescriptor<UserEntity>(
+                predicate: #Predicate {
+                    $0.type == type
+                }
+            )
             let entities = try modelContext.fetch(descriptor)
-            return entities
-                .filter { $0.type == type }
-                .map { User(from: $0) }
+            return entities.map { User(from: $0) }
         } catch {
-            print(error.localizedDescription)
+            print("Fetch failed: \(error)")
             return []
         }
     }

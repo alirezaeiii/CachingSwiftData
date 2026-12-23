@@ -15,30 +15,51 @@ enum NavigationPath: Hashable {
 
 @main
 struct CachingSwiftDataApp: App {
-    
+
+    let modelContainer: ModelContainer
+
     @State private var navigationPaths = [NavigationPath]()
     @State private var viewModel: GithubViewModel
-    
+
     init() {
-        let networkService = NetworkService()
-        let modelContainer = try! ModelContainer(for: UserEntity.self)
-        let repository = UserRepositoryImpl(networkService: networkService, modelContext: modelContainer.mainContext)
-        viewModel = GithubViewModel(repository: repository)
+        do {
+            let container = try ModelContainer(
+                for: UserEntity.self
+            )
+
+            modelContainer = container
+
+            let networkService = NetworkService()
+
+            let repository = UserRepositoryImpl(
+                networkService: networkService,
+                modelContext: container.mainContext
+            )
+
+            _viewModel = State(
+                initialValue: GithubViewModel(repository: repository)
+            )
+
+        } catch {
+            fatalError("Failed to initialize SwiftData: \(error)")
+        }
     }
-    
+
     var body: some Scene {
         WindowGroup {
             NavigationStack(path: $navigationPaths) {
-                ContentView(navigationPath: $navigationPaths).environment(viewModel)
+                ContentView(navigationPath: $navigationPaths)
+                    .environment(viewModel)
                     .navigationDestination(for: NavigationPath.self) { path in
                         switch path {
                         case .list:
-                            ContentView(navigationPath: $navigationPaths).environment(viewModel)
-                        case .detail(user:  let user):
+                            ContentView(navigationPath: $navigationPaths)
+                        case .detail(let user):
                             DetailView(user: user)
                         }
                     }
             }
+            .modelContainer(modelContainer)
         }
     }
 }

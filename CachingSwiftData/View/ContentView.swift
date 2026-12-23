@@ -139,7 +139,7 @@ struct ContentView: View {
 }
 
 #Preview {
-    @State var navigationPath = [NavigationPath]()
+    @Previewable @State var navigationPath = [NavigationPath]()
     let networkService = NetworkService()
     let modelContainer = try! ModelContainer(for: UserEntity.self)
     let modelContext = modelContainer.mainContext

@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/exyte/PopupView.git",
       "state" : {
-        "revision" : "e0356204053793d63b09eef5e8d87b7108bfd68f",
-        "version" : "3.1.0"
+        "revision" : "d619317dbb98fe071d11be36c2525d3c213ad8e4",
+        "version" : "3.1.4"
       }
     },
     {
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/siteline/swiftui-introspect",
       "state" : {
-        "revision" : "38e59fc76180f51798faed506aa36fc2acf20661",
-        "version" : "1.5.0"
+        "revision" : "093fd2b4a42386420d5015f9ad7ca0d3911113ab",
+        "version" : "1.6.0"
       }
     }
   ],
