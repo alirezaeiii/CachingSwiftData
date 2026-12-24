@@ -16,7 +16,7 @@ enum NavigationPath: Hashable {
 @main
 struct CachingSwiftDataApp: App {
 
-    let modelContainer: ModelContainer
+    private let modelContainer: ModelContainer
 
     @State private var navigationPaths = [NavigationPath]()
     @State private var viewModel: GithubViewModel
