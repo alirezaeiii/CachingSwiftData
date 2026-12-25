@@ -64,16 +64,15 @@ class UserRepositoryImpl: UserRepository {
         try deleteAll(type: type)
 
         for userDTO in users {
-            let user = User(from: userDTO)
-            try append(user: user, type: type)
+            let entity = UserEntity(from: userDTO, type: type)
+            try append(entity)
         }
 
         try modelContext.save()
     }
     
     @MainActor
-    private func append(user: User, type: UserType) throws {
-        let entity = UserEntity(from: user, type: type)
+    private func append(_ entity: UserEntity) throws {
         modelContext.insert(entity)
     }
 

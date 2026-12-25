@@ -36,6 +36,17 @@ extension UserEntity {
     }
 }
 
+extension UserEntity {
+    convenience init(from userDTO: UserDTO, type: UserType) {
+        self.init(
+            id: userDTO.id,
+            login: userDTO.login,
+            avatarUrl: userDTO.avatarUrl,
+            type: type
+        )
+    }
+}
+
 enum UserType: String, Codable {
     case following
     case follower
