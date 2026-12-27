@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		41211DC430E149F70020EDB2 /* DependencyContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41211DC330E149F70020EDB2 /* DependencyContainer.swift */; };
+		41211DC730E14AB00020EDB2 /* Swinject in Frameworks */ = {isa = PBXBuildFile; productRef = 41211DC630E14AB00020EDB2 /* Swinject */; };
 		4167875930D460BB00EDB84A /* PopupView in Frameworks */ = {isa = PBXBuildFile; productRef = 4167875830D460BB00EDB84A /* PopupView */; };
 		4173B0AF30BA0D12004021DC /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4173B0AE30BA0D12004021DC /* User.swift */; };
 		4173B0B330BA1A4D004021DC /* UserTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4173B0B230BA1A4D004021DC /* UserTab.swift */; };
@@ -47,6 +49,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		41211DC330E149F70020EDB2 /* DependencyContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DependencyContainer.swift; sourceTree = "<group>"; };
 		4173B0AE30BA0D12004021DC /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
 		4173B0B230BA1A4D004021DC /* UserTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserTab.swift; sourceTree = "<group>"; };
 		41D0DD272CFA182E002793E8 /* CachingSwiftData.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CachingSwiftData.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -83,6 +86,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4167875930D460BB00EDB84A /* PopupView in Frameworks */,
+				41211DC730E14AB00020EDB2 /* Swinject in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -149,6 +153,7 @@
 				41D0DD2A2CFA182E002793E8 /* CachingSwiftDataApp.swift */,
 				41D0DD2E2CFA182F002793E8 /* Assets.xcassets */,
 				41D0DD302CFA182F002793E8 /* Preview Content */,
+				41211DC330E149F70020EDB2 /* DependencyContainer.swift */,
 			);
 			path = CachingSwiftData;
 			sourceTree = "<group>";
@@ -268,6 +273,7 @@
 			name = CachingSwiftData;
 			packageProductDependencies = (
 				4167875830D460BB00EDB84A /* PopupView */,
+				41211DC630E14AB00020EDB2 /* Swinject */,
 			);
 			productName = CachingSwiftData;
 			productReference = 41D0DD272CFA182E002793E8 /* CachingSwiftData.app */;
@@ -323,6 +329,7 @@
 			mainGroup = 41D0DD1E2CFA182E002793E8;
 			packageReferences = (
 				4167875430D45E5F00EDB84A /* XCRemoteSwiftPackageReference "PopupView" */,
+				41211DC530E14AB00020EDB2 /* XCRemoteSwiftPackageReference "Swinject" */,
 			);
 			productRefGroup = 41D0DD282CFA182E002793E8 /* Products */;
 			projectDirPath = "";
@@ -364,6 +371,7 @@
 				41D0DD3B2CFA18C9002793E8 /* UserEntity.swift in Sources */,
 				41D0DD462CFA1CBE002793E8 /* ModelContainerPreview.swift in Sources */,
 				41D0DD3D2CFA1900002793E8 /* UserDTO.swift in Sources */,
+				41211DC430E149F70020EDB2 /* DependencyContainer.swift in Sources */,
 				41D0DD2B2CFA182E002793E8 /* CachingSwiftDataApp.swift in Sources */,
 				41D0DD3F2CFA1997002793E8 /* AsyncContentView.swift in Sources */,
 				41D0DD582CFA24D4002793E8 /* Scheme.swift in Sources */,
@@ -645,6 +653,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		41211DC530E14AB00020EDB2 /* XCRemoteSwiftPackageReference "Swinject" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Swinject/Swinject.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.10.0;
+			};
+		};
 		4167875430D45E5F00EDB84A /* XCRemoteSwiftPackageReference "PopupView" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/exyte/PopupView.git";
@@ -656,6 +672,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		41211DC630E14AB00020EDB2 /* Swinject */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 41211DC530E14AB00020EDB2 /* XCRemoteSwiftPackageReference "Swinject" */;
+			productName = Swinject;
+		};
 		4167875830D460BB00EDB84A /* PopupView */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 4167875430D45E5F00EDB84A /* XCRemoteSwiftPackageReference "PopupView" */;

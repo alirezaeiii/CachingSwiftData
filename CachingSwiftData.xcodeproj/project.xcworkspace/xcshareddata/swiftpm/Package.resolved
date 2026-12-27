@@ -1,5 +1,5 @@
 {
-  "originHash" : "f85ec36b55e6c3bddc4e146f4fc996922ed5c902954d863dc9c50577c5aae4c9",
+  "originHash" : "c7581fc2141846fe6123bd3d8fa1a971a2e5972f72630dc806612afd2f91d7c6",
   "pins" : [
     {
       "identity" : "popupview",
@@ -17,6 +17,15 @@
       "state" : {
         "revision" : "093fd2b4a42386420d5015f9ad7ca0d3911113ab",
         "version" : "1.6.0"
+      }
+    },
+    {
+      "identity" : "swinject",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Swinject/Swinject.git",
+      "state" : {
+        "revision" : "b685b549fe4d8ae265fc7a2f27d0789720425d69",
+        "version" : "2.10.0"
       }
     }
   ],

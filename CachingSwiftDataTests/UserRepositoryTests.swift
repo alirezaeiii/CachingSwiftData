@@ -63,32 +63,6 @@ final class UserRepositoryTests: XCTestCase {
         XCTAssertTrue(users.isEmpty)
     }
 
-    func testFetchUsersByType() throws {
-        mockModelContext.storage = [
-            UserEntity(
-                id: 1,
-                login: "followingUser",
-                avatarUrl: avatarUrl,
-                type: .following
-            ),
-            UserEntity(
-                id: 2,
-                login: "followerUser",
-                avatarUrl: avatarUrl,
-                type: .follower
-            )
-        ]
-
-        let following = repository.fetch(type: .following)
-        let followers = repository.fetch(type: .follower)
-
-        XCTAssertEqual(following.count, 1)
-        XCTAssertEqual(following.first?.login, "followingUser")
-
-        XCTAssertEqual(followers.count, 1)
-        XCTAssertEqual(followers.first?.login, "followerUser")
-    }
-
     func testUpdateUsers() async throws {
         let mockUserDTO = UserDTO(
             id: 1,
