@@ -26,7 +26,7 @@ enum ViewState: Equatable {
 
 struct AsyncContentView<Content: View>: View {
     
-    var viewState: ViewState
+    let viewState: ViewState
     let content: () -> Content
     let onRetry: () -> Void
     
