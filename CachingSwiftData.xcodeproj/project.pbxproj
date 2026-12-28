@@ -100,6 +100,30 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		41211ED130E2D8040020EDB2 /* Repository */ = {
+			isa = PBXGroup;
+			children = (
+				41D0DD652CFD1A38002793E8 /* UserRepositoryTests.swift */,
+			);
+			path = Repository;
+			sourceTree = "<group>";
+		};
+		41211ED230E2D8180020EDB2 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				41211ED330E2D8220020EDB2 /* View Model */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		41211ED330E2D8220020EDB2 /* View Model */ = {
+			isa = PBXGroup;
+			children = (
+				41D0DD772CFD50AE002793E8 /* GithubViewModelTests.swift */,
+			);
+			path = "View Model";
+			sourceTree = "<group>";
+		};
 		4167875530D4609600EDB84A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -229,9 +253,9 @@
 		41D0DD642CFD1A38002793E8 /* CachingSwiftDataTests */ = {
 			isa = PBXGroup;
 			children = (
+				41211ED230E2D8180020EDB2 /* View */,
+				41211ED130E2D8040020EDB2 /* Repository */,
 				41D0DD6C2CFD26C3002793E8 /* Mock */,
-				41D0DD652CFD1A38002793E8 /* UserRepositoryTests.swift */,
-				41D0DD772CFD50AE002793E8 /* GithubViewModelTests.swift */,
 			);
 			path = CachingSwiftDataTests;
 			sourceTree = "<group>";
