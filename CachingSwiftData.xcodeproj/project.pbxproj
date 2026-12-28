@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		41211DC430E149F70020EDB2 /* DependencyContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41211DC330E149F70020EDB2 /* DependencyContainer.swift */; };
 		41211DC730E14AB00020EDB2 /* Swinject in Frameworks */ = {isa = PBXBuildFile; productRef = 41211DC630E14AB00020EDB2 /* Swinject */; };
+		41211F2E30E2FE6E0020EDB2 /* RefreshableContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41211F2D30E2FE6E0020EDB2 /* RefreshableContentView.swift */; };
 		4167875930D460BB00EDB84A /* PopupView in Frameworks */ = {isa = PBXBuildFile; productRef = 4167875830D460BB00EDB84A /* PopupView */; };
 		4173B0AF30BA0D12004021DC /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4173B0AE30BA0D12004021DC /* User.swift */; };
 		4173B0B330BA1A4D004021DC /* UserTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4173B0B230BA1A4D004021DC /* UserTab.swift */; };
@@ -50,6 +51,7 @@
 
 /* Begin PBXFileReference section */
 		41211DC330E149F70020EDB2 /* DependencyContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DependencyContainer.swift; sourceTree = "<group>"; };
+		41211F2D30E2FE6E0020EDB2 /* RefreshableContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefreshableContentView.swift; sourceTree = "<group>"; };
 		4173B0AE30BA0D12004021DC /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
 		4173B0B230BA1A4D004021DC /* UserTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserTab.swift; sourceTree = "<group>"; };
 		41D0DD272CFA182E002793E8 /* CachingSwiftData.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CachingSwiftData.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -200,6 +202,7 @@
 				41D0DD402CFA19E4002793E8 /* DetailView.swift */,
 				41D0DD5D2CFA2CA4002793E8 /* UserRow.swift */,
 				4173B0B230BA1A4D004021DC /* UserTab.swift */,
+				41211F2D30E2FE6E0020EDB2 /* RefreshableContentView.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -389,6 +392,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				41211F2E30E2FE6E0020EDB2 /* RefreshableContentView.swift in Sources */,
 				41D0DD2D2CFA182E002793E8 /* ContentView.swift in Sources */,
 				41D0DD412CFA19E4002793E8 /* DetailView.swift in Sources */,
 				41D0DD442CFA1B12002793E8 /* GithubViewModel.swift in Sources */,

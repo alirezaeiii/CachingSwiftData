@@ -53,21 +53,6 @@ struct ContentView: View {
         }
     }
     
-    private var isWarningPresented: Binding<Bool> {
-        Binding(
-            get: {
-                displayedWarning != nil
-            },
-            set: { isPresented in
-                if !isPresented {
-                    Task { @MainActor in
-                        viewModel.clearWarning(for: selectedTab)
-                    }
-                }
-            }
-        )
-    }
-    
     var body: some View {
         VStack(spacing: 0) {
             
@@ -83,12 +68,8 @@ struct ContentView: View {
             }
             
             AsyncContentView(viewState: displayedViewState) {
-                VStack(spacing: 0) {
-                    
-                    if isRefreshing {
-                        ProgressView()
-                            .padding(.vertical, 8)
-                    }
+                
+                RefreshableContentView(isRefreshing: isRefreshing, warning: displayedWarning, clearWarning: { viewModel.clearWarning(for: selectedTab) }) {
                     
                     List {
                         ForEach(displayedUsers) { user in
@@ -120,20 +101,6 @@ struct ContentView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task(id: selectedTab) {
             await viewModel.load(type: selectedTab)
-        }.popup(isPresented: isWarningPresented) {
-            if let message = displayedWarning {
-                Text(message)
-                    .font(.subheadline)
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
-                    .background(Color.red)
-                    .cornerRadius(12)
-            }
-        } customize: {
-            $0.type(.toast)
-                .position(.bottom)
-                .autohideIn(3)
         }
     }
 }

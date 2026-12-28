@@ -21,17 +21,17 @@ class GithubViewModel {
 
     private let cacheDuration: TimeInterval = 60
 
-    var following: [User] = []
-    var followers: [User] = []
+    private(set) var following: [User] = []
+    private(set) var followers: [User] = []
 
-    var followingViewState: ViewState = .loading
-    var followersViewState: ViewState = .loading
+    private(set) var followingViewState: ViewState = .loading
+    private(set) var followersViewState: ViewState = .loading
     
-    var isFollowingRefreshing = false
-    var isFollowersRefreshing = false
+    private(set) var isFollowingRefreshing = false
+    private(set) var isFollowersRefreshing = false
     
-    var followingWarning: String?
-    var followersWarning: String?
+    private(set) var followingWarning: String?
+    private(set) var followersWarning: String?
 
     init(repository: UserRepository) {
         self.repository = repository
